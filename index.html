@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Fitness — Transforme Seus Limites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, set, get, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCfDn7QgOJratxy7Kv6hhYdnXXPVgnkDrY",
+    authDomain: "cademiaexemplo.firebaseapp.com",
+    databaseURL: "https://cademiaexemplo-default-rtdb.firebaseio.com",
+    projectId: "cademiaexemplo",
+    storageBucket: "cademiaexemplo.firebasestorage.app",
+    messagingSenderId: "322930928821",
+    appId: "1:322930928821:web:52102b8e91171e450c62fc"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  window._fbDb = db;
+  window._fbRef = ref;
+  window._fbSet = set;
+  window._fbGet = get;
+  window._fbOnValue = onValue;
+  window._fbRemove = remove;
+  window._firebaseReady = true;
+  window.dispatchEvent(new Event('firebaseReady'));
+</script>
+<style>
+:root{--acc:#f5c400;--acc2:#c99a00;--bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--bg4:#222;--text:#fff;--t2:#aaa;--t3:#555;--r:8px;--tr:.3s ease;--hf:'Bebas Neue',sans-serif;--bf:'Outfit',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font-family:var(--bf);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block;border:none}
+button{cursor:pointer;font-family:var(--bf);border:none;outline:none}
+input,select,textarea{outline:none}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .6s,visibility .6s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.l-logo{font-family:var(--hf);font-size:2.8rem;color:var(--acc);letter-spacing:5px;animation:lpulse 1.2s ease-in-out infinite}
+.l-bar{width:220px;height:3px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.l-fill{height:100%;background:var(--acc);border-radius:99px;animation:lfill 1.8s ease forwards}
+.l-txt{font-size:.75rem;letter-spacing:4px;color:var(--t3);text-transform:uppercase;animation:lpulse 1.2s .3s ease-in-out infinite}
+@keyframes lfill{from{width:0}to{width:100%}}
+@keyframes lpulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ===== PROGRESS BAR ===== */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--acc),#fff8);z-index:9998;width:0;transition:width .1s}
+
+/* ===== HEADER ===== */
+#header{position:fixed;top:0;width:100%;z-index:1000;padding:0 5%;height:78px;display:flex;align-items:center;background:transparent;transition:background .4s,box-shadow .4s}
+#header.scrolled{background:rgba(8,8,8,.96);backdrop-filter:blur(12px);box-shadow:0 2px 30px rgba(0,0,0,.6)}
+nav{width:100%;display:flex;align-items:center;gap:25px}
+.logo{font-family:var(--hf);font-size:1.55rem;color:var(--text);letter-spacing:2px;display:flex;align-items:center;gap:4px;white-space:nowrap;user-select:none}
+.logo em{color:var(--acc);font-style:normal}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{padding:8px 13px;font-size:.8rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--t2);transition:color var(--tr);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform var(--tr);border-radius:2px}
+.nav-links a:hover,.nav-links a.active{color:var(--acc)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.btn-cta{background:var(--acc);color:#000;font-family:var(--hf);font-size:.95rem;letter-spacing:2px;padding:11px 22px;border-radius:var(--r);transition:all var(--tr);white-space:nowrap;flex-shrink:0}
+.btn-cta:hover{background:#fff;transform:translateY(-2px);box-shadow:0 6px 25px rgba(245,196,0,.4)}
+.hamburger{display:none;background:none;color:var(--text);font-size:1.6rem;margin-left:auto;padding:5px;line-height:1}
+
+/* mobile nav */
+.mob-nav{display:none;position:fixed;top:78px;left:0;right:0;background:rgba(8,8,8,.98);backdrop-filter:blur(16px);padding:16px 5% 20px;z-index:999;flex-direction:column;gap:6px;border-bottom:1px solid var(--bg3)}
+.mob-nav.open{display:flex}
+.mob-nav a{padding:12px 16px;font-size:.9rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--t2);border-radius:var(--r);transition:all var(--tr)}
+.mob-nav a:hover{color:var(--acc);background:var(--bg3)}
+.mob-nav .btn-cta{text-align:center;margin-top:6px}
+
+/* ===== WHATSAPP FLOAT ===== */
+.wa-btn{position:fixed;bottom:28px;right:28px;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;z-index:900;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:all var(--tr);animation:wapulse 2.5s ease-in-out infinite;text-decoration:none}
+.wa-btn:hover{transform:scale(1.12)}
+@keyframes wapulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45)}50%{box-shadow:0 4px 35px rgba(37,211,102,.75)}}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg3);border:1px solid #333;border-radius:99px;padding:11px 28px;font-size:.88rem;color:var(--text);z-index:8000;transition:transform .4s,opacity .4s;opacity:0;white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.err{border-color:rgba(255,80,80,.5);color:#ff7070}
+.toast.ok{border-color:rgba(245,196,0,.5);color:var(--acc)}
+
+/* ===== SECTION BASE ===== */
+section{padding:100px 5%}
+.s-label{font-family:var(--hf);font-size:.85rem;letter-spacing:5px;color:var(--acc);display:block;margin-bottom:10px;text-transform:uppercase}
+.s-title{font-family:var(--hf);font-size:clamp(2.4rem,5vw,3.8rem);line-height:1;margin-bottom:14px}
+.s-sub{color:var(--t2);font-size:.95rem;line-height:1.75;max-width:540px}
+.tc{text-align:center}
+.tc .s-sub{margin:0 auto}
+
+/* ===== HERO ===== */
+#inicio{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;filter:brightness(.3);transform:scale(1.05);animation:hzoom 18s ease-in-out infinite alternate}
+@keyframes hzoom{from{transform:scale(1.05)}to{transform:scale(1.14)}}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(105deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.3) 55%,transparent 100%)}
+.hero-line{position:absolute;top:0;bottom:0;left:42%;width:1px;background:linear-gradient(to bottom,transparent,rgba(245,196,0,.15),transparent);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,196,0,.12);border:1px solid rgba(245,196,0,.3);color:var(--acc);font-size:.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:99px;margin-bottom:28px;animation:fadeU .8s ease both}
+.hero-title{font-family:var(--hf);font-size:clamp(4rem,10vw,7.5rem);line-height:.88;margin-bottom:12px;animation:fadeU .8s .15s ease both}
+.hero-title .hl{color:var(--acc);display:block}
+.hero-sub{font-size:1rem;color:var(--t2);line-height:1.75;margin-bottom:40px;max-width:420px;animation:fadeU .8s .3s ease both}
+.hero-btns{display:flex;gap:15px;flex-wrap:wrap;animation:fadeU .8s .45s ease both}
+.btn-prim{background:var(--acc);color:#000;font-family:var(--hf);font-size:1.05rem;letter-spacing:2px;padding:16px 36px;border-radius:var(--r);transition:all var(--tr);position:relative;overflow:hidden;display:inline-block}
+.btn-prim::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.25);transform:translateX(-110%);transition:transform .4s}
+.btn-prim:hover::before{transform:translateX(0)}
+.btn-prim:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(245,196,0,.4)}
+.btn-out{background:transparent;color:var(--text);font-family:var(--hf);font-size:1.05rem;letter-spacing:2px;padding:15px 36px;border-radius:var(--r);border:2px solid rgba(255,255,255,.25);transition:all var(--tr);display:inline-flex;align-items:center;gap:10px}
+.btn-out:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+.play-circle{width:22px;height:22px;border:2px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;flex-shrink:0}
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--t3);font-size:.65rem;letter-spacing:4px;text-transform:uppercase;animation:scbounce 2.5s ease-in-out infinite}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--acc),transparent)}
+@keyframes scbounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+@keyframes fadeU{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== STATS BAR ===== */
+.stats-bar{background:var(--acc);padding:28px 5%}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center}
+.stat-num{font-family:var(--hf);font-size:2.4rem;color:#000;display:block;line-height:1}
+.stat-label{font-size:.78rem;color:rgba(0,0,0,.65);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;display:block}
+
+/* ===== SOBRE ===== */
+#sobre{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;background:var(--bg)}
+.sobre-vis{position:relative}
+.sobre-img{width:100%;height:490px;object-fit:cover;border-radius:16px;filter:brightness(.9) contrast(1.1)}
+.sobre-badge{position:absolute;bottom:-18px;right:-18px;background:var(--acc);color:#000;font-family:var(--hf);font-size:1rem;padding:18px 22px;border-radius:var(--r);text-align:center;line-height:1.2;box-shadow:0 8px 30px rgba(245,196,0,.35)}
+.sobre-badge strong{font-size:2.2rem;display:block;line-height:1}
+.sobre-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.sobre-feat{display:flex;align-items:flex-start;gap:12px;padding:15px;background:var(--bg3);border-radius:var(--r);border:1px solid #1e1e1e;transition:border-color var(--tr)}
+.sobre-feat:hover{border-color:var(--acc)}
+.sfi{font-size:1.25rem;flex-shrink:0;margin-top:2px}
+.sft strong{display:block;font-size:.88rem;margin-bottom:3px}
+.sft span{font-size:.8rem;color:var(--t2)}
+
+/* ===== FEATURES BAR ===== */
+.feats-bar{background:var(--bg2);padding:65px 5%;border-top:1px solid #141414;border-bottom:1px solid #141414}
+.feats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;text-align:center}
+.feat-item{padding:28px 18px;border-radius:12px;transition:all var(--tr);border:1px solid transparent}
+.feat-item:hover{background:var(--bg3);border-color:#232323;transform:translateY(-5px)}
+.feat-icon{font-size:2.4rem;margin-bottom:14px;display:block}
+.feat-name{font-family:var(--hf);font-size:1.15rem;letter-spacing:2px;color:var(--acc);margin-bottom:7px}
+.feat-desc{font-size:.88rem;color:var(--t2);line-height:1.5}
+
+/* ===== PLANOS ===== */
+#planos{background:var(--bg)}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;align-items:end}
+.plan-card{background:var(--bg3);border:1px solid #1e1e1e;border-radius:16px;padding:32px 24px;transition:all .4s;position:relative;overflow:hidden}
+.plan-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc);transform:scaleX(0);transition:transform .4s}
+.plan-card:hover::before,.plan-card.feat::before{transform:scaleX(1)}
+.plan-card:hover{transform:translateY(-8px);border-color:#3a3a3a}
+.plan-card.feat{background:#131300;border-color:rgba(245,196,0,.5);transform:scale(1.04);z-index:2}
+.plan-card.feat:hover{transform:scale(1.04) translateY(-8px)}
+.plan-badge{display:inline-block;background:var(--acc);color:#000;font-family:var(--hf);font-size:.72rem;letter-spacing:2px;padding:4px 14px;border-radius:99px;margin-bottom:18px}
+.plan-name{font-family:var(--hf);font-size:1.4rem;letter-spacing:3px;color:var(--t2);margin-bottom:18px}
+.plan-price{margin-bottom:22px}
+.plan-cur{font-size:.9rem;color:var(--t2);vertical-align:top;line-height:2.6}
+.plan-val{font-family:var(--hf);font-size:3.2rem;color:var(--text);letter-spacing:2px}
+.plan-dec{font-family:var(--hf);font-size:1.8rem}
+.plan-per{font-size:.8rem;color:var(--t3);margin-top:-4px}
+.plan-div{height:1px;background:#222;margin:18px 0}
+.plan-feats{display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
+.pf{display:flex;align-items:center;gap:9px;font-size:.88rem;color:var(--t2)}
+.pf .ck{color:var(--acc);font-size:.95rem;flex-shrink:0}
+.pf.off{opacity:.3}
+.pf.off .ck{color:var(--t3)}
+.btn-plan{width:100%;padding:13px;border-radius:var(--r);font-family:var(--hf);font-size:.95rem;letter-spacing:2px;transition:all var(--tr)}
+.btn-plan.out{background:transparent;border:2px solid #2e2e2e;color:var(--text)}
+.btn-plan.out:hover{border-color:var(--acc);color:var(--acc)}
+.btn-plan.fill{background:var(--acc);color:#000}
+.btn-plan.fill:hover{background:#fff}
+
+/* ===== MODALIDADES ===== */
+#modalidades{background:var(--bg2)}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.mod-card{position:relative;border-radius:16px;overflow:hidden;height:275px;cursor:pointer}
+.mod-img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s;filter:brightness(.45) saturate(.7)}
+.mod-card:hover .mod-img{transform:scale(1.08);filter:brightness(.3) saturate(.5)}
+.mod-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 60%)}
+.mod-body{position:absolute;bottom:0;left:0;right:0;padding:22px;transition:transform .4s}
+.mod-card:hover .mod-body{transform:translateY(-10px)}
+.mod-icon{font-size:1.9rem;margin-bottom:7px;display:block}
+.mod-name{font-family:var(--hf);font-size:1.45rem;letter-spacing:2px;margin-bottom:4px}
+.mod-desc{font-size:.82rem;color:var(--t2);opacity:0;transform:translateY(12px);transition:all .4s}
+.mod-card:hover .mod-desc{opacity:1;transform:translateY(0)}
+
+/* ===== PROFESSORES ===== */
+#professores{background:var(--bg)}
+.prof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.prof-card{background:var(--bg3);border:1px solid #171717;border-radius:16px;overflow:hidden;transition:all var(--tr);text-align:center}
+.prof-card:hover{transform:translateY(-8px);border-color:var(--acc)}
+.prof-wrap{height:240px;overflow:hidden;background:linear-gradient(135deg,#1a1a1a,#232323)}
+.prof-img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prof-card:hover .prof-img{transform:scale(1.05)}
+.prof-body{padding:18px}
+.prof-name{font-family:var(--hf);font-size:1.2rem;letter-spacing:2px;margin-bottom:3px}
+.prof-role{font-size:.75rem;color:var(--acc);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.prof-cred{font-size:.82rem;color:var(--t2)}
+.soc{display:flex;justify-content:center;gap:9px;margin-top:13px}
+.sb{width:34px;height:34px;border-radius:50%;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all var(--tr);border:1px solid #252525;cursor:pointer}
+.sb:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+
+/* ===== DEPOIMENTOS ===== */
+#depoimentos{background:var(--bg2);overflow:hidden}
+.test-wrap{position:relative;margin-top:48px;overflow:hidden}
+.test-track{display:flex;gap:22px;transition:transform .5s ease;will-change:transform}
+.test-card{min-width:calc(33.33% - 15px);background:var(--bg3);border:1px solid #1e1e1e;border-radius:16px;padding:28px;flex-shrink:0;transition:border-color var(--tr)}
+.test-card:hover{border-color:rgba(245,196,0,.35)}
+.stars{color:var(--acc);font-size:.95rem;letter-spacing:3px;margin-bottom:14px}
+.test-text{font-size:.92rem;color:var(--t2);line-height:1.75;margin-bottom:18px;font-style:italic}
+.test-auth{display:flex;align-items:center;gap:12px}
+.auth-av{width:43px;height:43px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-family:var(--hf);font-size:1.1rem;color:#000;flex-shrink:0}
+.auth-name{font-weight:600;font-size:.92rem;margin-bottom:2px}
+.auth-since{font-size:.78rem;color:var(--t3)}
+.sl-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:32px}
+.sl-btn{width:44px;height:44px;border-radius:50%;background:var(--bg3);border:1px solid #2a2a2a;color:var(--text);font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--tr)}
+.sl-btn:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+.sl-dots{display:flex;gap:8px}
+.sl-dot{width:8px;height:8px;border-radius:99px;background:#2a2a2a;transition:all var(--tr);cursor:pointer}
+.sl-dot.on{background:var(--acc);width:24px}
+
+/* ===== AGENDAMENTO ===== */
+#agendamento{background:var(--bg)}
+.book-wrap{display:grid;grid-template-columns:1fr 1.45fr;gap:60px;margin-top:48px;align-items:start}
+.book-info h3{font-family:var(--hf);font-size:1.7rem;letter-spacing:2px;margin-bottom:16px}
+.book-info p{color:var(--t2);font-size:.92rem;line-height:1.75;margin-bottom:28px}
+.book-perks{display:flex;flex-direction:column;gap:13px}
+.bperk{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--t2)}
+.pi{width:36px;height:36px;background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;color:var(--acc)}
+
+/* Booking form card */
+.book-form{background:var(--bg3);border-radius:20px;border:1px solid #1e1e1e;padding:38px}
+
+/* Steps tabs */
+.steps-row{display:flex;gap:0;margin-bottom:32px;background:var(--bg2);border-radius:10px;padding:4px;border:1px solid #161616}
+.stab{flex:1;text-align:center;padding:9px 4px;border-radius:8px;font-size:.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--t3);transition:all var(--tr);cursor:default;white-space:nowrap}
+.stab.on{background:var(--acc);color:#000}
+.stab.done{color:var(--acc)}
+
+/* Step panels */
+.spanel{display:none}
+.spanel.on{display:block}
+.s-head{font-family:var(--hf);font-size:1.25rem;letter-spacing:2px;margin-bottom:4px}
+.s-sub2{color:var(--t2);font-size:.82rem;margin-bottom:20px}
+
+/* Step 1 - modal grid */
+.msel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.msel-btn{background:var(--bg2);border:2px solid #1e1e1e;border-radius:var(--r);padding:15px 8px;text-align:center;cursor:pointer;transition:all var(--tr);color:var(--text);font-family:var(--bf)}
+.msel-btn:hover{border-color:#3a3a3a;background:var(--bg4)}
+.msel-btn.sel{border-color:var(--acc);background:rgba(245,196,0,.1)}
+.mi{font-size:1.45rem;display:block;margin-bottom:5px}
+.mn{font-size:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+
+/* Step 2 - calendar */
+.cal-wrap{user-select:none}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-nav-btn{width:34px;height:34px;border-radius:8px;background:var(--bg2);border:1px solid #1e1e1e;color:var(--text);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--tr)}
+.cal-nav-btn:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+.cal-month{font-family:var(--hf);font-size:1.05rem;letter-spacing:2px;text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-hd{text-align:center;font-size:.68rem;color:var(--t3);font-weight:700;text-transform:uppercase;padding:3px 0}
+.cal-d{aspect-ratio:1;border-radius:7px;background:var(--bg2);border:1px solid #1a1a1a;color:var(--text);font-size:.82rem;transition:all var(--tr);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--bf)}
+.cal-d:hover:not([disabled]):not(.empty){border-color:var(--acc);background:rgba(245,196,0,.1)}
+.cal-d.sel{background:var(--acc)!important;color:#000!important;border-color:var(--acc)!important;font-weight:700}
+.cal-d[disabled]{opacity:.22;cursor:not-allowed}
+.cal-d.empty{visibility:hidden}
+.cal-d.today-mark{border-color:rgba(245,196,0,.45)}
+
+/* Step 3 - times */
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tbtn{padding:13px 8px;border-radius:var(--r);background:var(--bg2);border:1px solid #1a1a1a;color:var(--text);font-size:.88rem;font-weight:500;transition:all var(--tr);cursor:pointer;text-align:center;font-family:var(--bf)}
+.tbtn:hover:not(.blocked){border-color:var(--acc);background:rgba(245,196,0,.1)}
+.tbtn.sel{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.tbtn.blocked{background:rgba(220,50,50,.07);border-color:rgba(220,50,50,.3);color:rgba(255,90,90,.6);cursor:not-allowed;font-size:.78rem}
+.time-leg{display:flex;gap:18px;margin-top:13px;font-size:.78rem;color:var(--t3)}
+.leg{display:flex;align-items:center;gap:6px}
+.ld{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.ld.free{background:rgba(245,196,0,.4);border:1px solid rgba(245,196,0,.4)}
+.ld.took{background:rgba(220,50,50,.4);border:1px solid rgba(220,50,50,.4)}
+
+/* Step 4 - form */
+.fg{margin-bottom:15px}
+.fl{display:block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t2);margin-bottom:7px}
+.fi{width:100%;background:var(--bg2);border:1px solid #242424;border-radius:var(--r);color:var(--text);font-size:.92rem;font-family:var(--bf);padding:11px 15px;transition:border-color var(--tr)}
+.fi:focus{border-color:var(--acc)}
+.fi::placeholder{color:var(--t3)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bsum{background:var(--bg2);border:1px solid #202020;border-radius:var(--r);padding:14px;margin-bottom:18px;font-size:.84rem}
+.sr{display:flex;justify-content:space-between;padding:5px 0;color:var(--t2);border-bottom:1px solid #181818}
+.sr:last-child{border-bottom:none}
+.sr strong{color:var(--text)}
+
+/* Step navigation */
+.snav{display:flex;gap:11px;margin-top:23px}
+.btn-back{padding:12px 18px;border-radius:var(--r);background:transparent;border:1px solid #2a2a2a;color:var(--t2);font-family:var(--hf);letter-spacing:2px;font-size:.88rem;transition:all var(--tr);cursor:pointer}
+.btn-back:hover{border-color:#444;color:var(--text)}
+.btn-next{flex:1;padding:12px;border-radius:var(--r);background:var(--acc);color:#000;font-family:var(--hf);font-size:.95rem;letter-spacing:2px;transition:all var(--tr);cursor:pointer}
+.btn-next:hover{background:#fff;transform:translateY(-2px)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+/* ===== CONTATO ===== */
+#contato{background:var(--bg2)}
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;margin-top:48px;align-items:start}
+.c-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.ci{width:44px;height:44px;border-radius:10px;background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.2);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.cinfo strong{display:block;font-size:.88rem;margin-bottom:3px}
+.cinfo span{font-size:.88rem;color:var(--t2)}
+.cont-form{background:var(--bg3);border:1px solid #1e1e1e;border-radius:16px;padding:34px}
+.cont-form h3{font-family:var(--hf);font-size:1.45rem;letter-spacing:2px;margin-bottom:22px}
+.btn-send{width:100%;padding:13px;border-radius:var(--r);background:var(--acc);color:#000;font-family:var(--hf);font-size:.95rem;letter-spacing:2px;transition:all var(--tr);margin-top:18px;cursor:pointer}
+.btn-send:hover{background:#fff;transform:translateY(-2px)}
+
+/* ===== FOOTER ===== */
+footer{background:#050505;border-top:1px solid #0e0e0e;padding:58px 5% 28px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:45px;margin-bottom:46px}
+.foot-desc{font-size:.88rem;color:var(--t3);line-height:1.75;margin:14px 0 20px}
+.foot-soc{display:flex;gap:9px}
+.foot-head{font-family:var(--hf);font-size:.88rem;letter-spacing:3px;color:var(--acc);margin-bottom:16px;text-transform:uppercase}
+.foot-links{display:flex;flex-direction:column;gap:10px}
+.foot-links a{font-size:.88rem;color:var(--t3);transition:color var(--tr)}
+.foot-links a:hover{color:var(--acc)}
+.foot-bot{border-top:1px solid #0e0e0e;padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--t3)}
+
+/* ===== SUCCESS MODAL ===== */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .35s;backdrop-filter:blur(6px)}
+.mo.open{opacity:1;visibility:visible}
+.mo-box{background:var(--bg3);border:1px solid #252525;border-radius:20px;padding:48px 38px;max-width:430px;width:90%;text-align:center;transform:scale(.9);transition:transform .35s}
+.mo.open .mo-box{transform:scale(1)}
+.mo-icon{font-size:3.8rem;display:block;margin-bottom:18px}
+.mo-title{font-family:var(--hf);font-size:1.9rem;letter-spacing:3px;margin-bottom:10px}
+.mo-sub{color:var(--t2);font-size:.92rem;line-height:1.7;margin-bottom:25px}
+.mo-det{background:var(--bg2);border-radius:var(--r);padding:15px;margin-bottom:22px;font-size:.85rem;text-align:left}
+.mo-det p{padding:4px 0;color:var(--t2)}
+.mo-det p strong{color:var(--text)}
+.mo-note{font-size:.76rem;color:var(--t3);margin-bottom:22px;line-height:1.6}
+.btn-mc{background:var(--acc);color:#000;font-family:var(--hf);font-size:1rem;letter-spacing:2px;padding:13px 36px;border-radius:var(--r);transition:all var(--tr);cursor:pointer}
+.btn-mc:hover{background:#fff}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(38px);transition:opacity .7s,transform .7s}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .plans-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-card.feat{transform:none}.plan-card.feat:hover{transform:translateY(-8px)}
+  .prof-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .nav-links,.btn-cta{display:none}
+  .hamburger{display:flex}
+  #sobre{grid-template-columns:1fr}
+  .sobre-badge{right:0}
+  .feats-grid{grid-template-columns:repeat(2,1fr)}
+  .mod-grid{grid-template-columns:1fr 1fr}
+  .book-wrap{grid-template-columns:1fr}
+  .cont-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .test-card{min-width:calc(100%)}
+}
+@media(max-width:600px){
+  section{padding:68px 5%}
+  .plans-grid{grid-template-columns:1fr}
+  .prof-grid{grid-template-columns:repeat(2,1fr)}
+  .mod-grid{grid-template-columns:1fr}
+  .hero-title{font-size:3.8rem}
+  .msel-grid{grid-template-columns:repeat(2,1fr)}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .fr{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bot{flex-direction:column;gap:8px;text-align:center}
+  .book-form{padding:24px}
+  .sobre-feats{grid-template-columns:1fr}
+  .steps-row{gap:2px}
+  .stab{font-size:.6rem;padding:8px 2px}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="l-logo">⚡ POWER FITNESS</div>
+  <div class="l-bar"><div class="l-fill"></div></div>
+  <span class="l-txt">Carregando...</span>
+</div>
+
+<!-- Progress -->
+<div id="progress"></div>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/5585999999999" class="wa-btn" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Header -->
+<header id="header">
+  <nav>
+    <div class="logo">⚡ POWER<em>FITNESS</em></div>
+    <ul class="nav-links">
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#modalidades">Modalidades</a></li>
+      <li><a href="#professores">Professores</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#agendamento" class="btn-cta">TREINO EXPERIMENTAL</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </nav>
+  <nav class="mob-nav" id="mob-nav">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#planos">Planos</a>
+    <a href="#modalidades">Modalidades</a>
+    <a href="#professores">Professores</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#agendamento" class="btn-cta">Treino Experimental</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-line"></div>
+  <div id="particles" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Bem-vindo à Power Fitness</div>
+    <h1 class="hero-title">TRANSFORME<span class="hl">SEUS LIMITES</span></h1>
+    <p class="hero-sub">Mais que uma academia, um estilo de vida. Estrutura completa para você alcançar seus melhores resultados.</p>
+    <div class="hero-btns">
+      <a href="#agendamento" class="btn-prim">TREINO EXPERIMENTAL</a>
+      <a href="#sobre" class="btn-out"><span class="play-circle">▶</span>CONHEÇA A ACADEMIA</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>SCROLL</span></div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div><span class="stat-num" data-target="5000" data-suf="+">0</span><span class="stat-label">Alunos Ativos</span></div>
+    <div><span class="stat-num" data-target="15" data-suf="+">0</span><span class="stat-label">Anos no Mercado</span></div>
+    <div><span class="stat-num" data-target="50" data-suf="+">0</span><span class="stat-label">Professores</span></div>
+    <div><span class="stat-num" data-target="98" data-suf="%">0</span><span class="stat-label">Satisfação</span></div>
+  </div>
+</div>
+
+<!-- Features bar -->
+<div class="feats-bar">
+  <div class="feats-grid">
+    <div class="feat-item rv"><span class="feat-icon">🏋️</span><div class="feat-name">Aparelhos</div><div class="feat-desc">Modernos e de última geração para o melhor desempenho</div></div>
+    <div class="feat-item rv d1"><span class="feat-icon">👥</span><div class="feat-name">Professores</div><div class="feat-desc">Especializados e qualificados para te acompanhar</div></div>
+    <div class="feat-item rv d2"><span class="feat-icon">📋</span><div class="feat-name">Treinos</div><div class="feat-desc">Personalizados para o seu objetivo e ritmo</div></div>
+    <div class="feat-item rv d3"><span class="feat-icon">❤️</span><div class="feat-name">Resultados</div><div class="feat-desc">Acompanhamento evolutivo e suporte contínuo</div></div>
+  </div>
+</div>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre">
+  <div class="sobre-vis rv">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Academia Power Fitness" class="sobre-img" />
+    <div class="sobre-badge"><strong>+15</strong>anos de<br>excelência</div>
+  </div>
+  <div>
+    <span class="s-label">Sobre Nós</span>
+    <h2 class="s-title">MAIS QUE UMA ACADEMIA, UM ESTILO DE VIDA</h2>
+    <p class="s-sub">A Power Fitness nasceu da paixão pelo fitness e pelo desenvolvimento humano. Oferecemos um ambiente completo, moderno e acolhedor para todos os níveis — do iniciante ao atleta profissional.</p>
+    <div class="sobre-feats">
+      <div class="sobre-feat rv d1"><span class="sfi">⚡</span><div class="sft"><strong>Estrutura Completa</strong><span>+5.000m² de espaço equipado</span></div></div>
+      <div class="sobre-feat rv d2"><span class="sfi">🥇</span><div class="sft"><strong>Equipe Campeã</strong><span>Profissionais certificados</span></div></div>
+      <div class="sobre-feat rv d3"><span class="sfi">🕐</span><div class="sft"><strong>Horário Amplo</strong><span>Aberto de 5h às 23h</span></div></div>
+      <div class="sobre-feat rv d4"><span class="sfi">🚿</span><div class="sft"><strong>Vestiários VIP</strong><span>Conforto e privacidade</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLANOS ===== -->
+<section id="planos">
+  <span class="s-label tc" style="display:block">Planos</span>
+  <h2 class="s-title tc">ESCOLHA O PLANO IDEAL</h2>
+  <p class="s-sub tc">Planos pensados para todos os objetivos e estilos de vida.</p>
+  <div class="plans-grid">
+    <div class="plan-card rv">
+      <div class="plan-name">BÁSICO</div>
+      <div class="plan-price"><span class="plan-cur">R$</span><span class="plan-val">99</span><span class="plan-dec">,90</span><div class="plan-per">/mês</div></div>
+      <div class="plan-div"></div>
+      <ul class="plan-feats">
+        <li class="pf"><span class="ck">✓</span> Área de musculação</li>
+        <li class="pf"><span class="ck">✓</span> Cardio livre</li>
+        <li class="pf"><span class="ck">✓</span> Vestiário padrão</li>
+        <li class="pf off"><span class="ck">✗</span> Aulas coletivas</li>
+        <li class="pf off"><span class="ck">✗</span> Personal trainer</li>
+        <li class="pf off"><span class="ck">✗</span> Nutricionista</li>
+      </ul>
+      <button class="btn-plan out" onclick="scrollToBooking()">COMEÇAR AGORA</button>
+    </div>
+    <div class="plan-card feat rv d1">
+      <span class="plan-badge">MAIS ESCOLHIDO</span>
+      <div class="plan-name">INTERMEDIÁRIO</div>
+      <div class="plan-price"><span class="plan-cur">R$</span><span class="plan-val">129</span><span class="plan-dec">,90</span><div class="plan-per">/mês</div></div>
+      <div class="plan-div" style="background:#2a2a00"></div>
+      <ul class="plan-feats">
+        <li class="pf"><span class="ck">✓</span> Área de musculação</li>
+        <li class="pf"><span class="ck">✓</span> Cardio livre</li>
+        <li class="pf"><span class="ck">✓</span> Vestiário premium</li>
+        <li class="pf"><span class="ck">✓</span> Aulas coletivas (5/sem)</li>
+        <li class="pf off"><span class="ck">✗</span> Personal trainer</li>
+        <li class="pf off"><span class="ck">✗</span> Nutricionista</li>
+      </ul>
+      <button class="btn-plan fill" onclick="scrollToBooking()">ESCOLHER PLANO</button>
+    </div>
+    <div class="plan-card rv d2">
+      <div class="plan-name">AVANÇADO</div>
+      <div class="plan-price"><span class="plan-cur">R$</span><span class="plan-val">159</span><span class="plan-dec">,90</span><div class="plan-per">/mês</div></div>
+      <div class="plan-div"></div>
+      <ul class="plan-feats">
+        <li class="pf"><span class="ck">✓</span> Área de musculação</li>
+        <li class="pf"><span class="ck">✓</span> Cardio livre</li>
+        <li class="pf"><span class="ck">✓</span> Vestiário VIP</li>
+        <li class="pf"><span class="ck">✓</span> Aulas coletivas ilimitadas</li>
+        <li class="pf"><span class="ck">✓</span> Personal trainer (2×/sem)</li>
+        <li class="pf off"><span class="ck">✗</span> Nutricionista</li>
+      </ul>
+      <button class="btn-plan out" onclick="scrollToBooking()">COMEÇAR AGORA</button>
+    </div>
+    <div class="plan-card rv d3">
+      <div class="plan-name">BLACK</div>
+      <div class="plan-price"><span class="plan-cur">R$</span><span class="plan-val">199</span><span class="plan-dec">,90</span><div class="plan-per">/mês</div></div>
+      <div class="plan-div"></div>
+      <ul class="plan-feats">
+        <li class="pf"><span class="ck">✓</span> Área de musculação</li>
+        <li class="pf"><span class="ck">✓</span> Cardio livre</li>
+        <li class="pf"><span class="ck">✓</span> Vestiário VIP exclusivo</li>
+        <li class="pf"><span class="ck">✓</span> Aulas coletivas ilimitadas</li>
+        <li class="pf"><span class="ck">✓</span> Personal trainer (5×/sem)</li>
+        <li class="pf"><span class="ck">✓</span> Nutricionista + dieta</li>
+      </ul>
+      <button class="btn-plan out" onclick="scrollToBooking()">COMEÇAR AGORA</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODALIDADES ===== -->
+<section id="modalidades">
+  <span class="s-label">Modalidades</span>
+  <h2 class="s-title">O QUE OFERECEMOS</h2>
+  <p class="s-sub">Encontre a modalidade ideal para seus objetivos.</p>
+  <div class="mod-grid">
+    <div class="mod-card rv"><img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=600&q=70" alt="Musculação" class="mod-img"><div class="mod-ov"></div><div class="mod-body"><span class="mod-icon">🏋️</span><h3 class="mod-name">MUSCULAÇÃO</h3><p class="mod-desc">Ganho de massa, força e definição com equipamentos de última geração.</p></div></div>
+    <div class="mod-card rv d1"><img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600&q=70" alt="Cardio" class="mod-img"><div class="mod-ov"></div><div class="mod-body"><span class="mod-icon">🏃</span><h3 class="mod-name">CARDIO</h3><p class="mod-desc">Queima de gordura e condicionamento com equipamentos modernos.</p></div></div>
+    <div class="mod-card rv d2"><img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=600&q=70" alt="CrossFit" class="mod-img"><div class="mod-ov"></div><div class="mod-body"><span class="mod-icon">💪</span><h3 class="mod-name">CROSSFIT</h3><p class="mod-desc">Treinos funcionais de alta intensidade para superar seus limites.</p></div></div>
+    <div class="mod-card rv"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70" alt="Spinning" class="mod-img"><div class="mod-ov"></div><div class="mod-body"><span class="mod-icon">🚴</span><h3 class="mod-name">SPINNING</h3><p class="mod-desc">Aulas intensas de ciclismo indoor com música e professores motivadores.</p></div></div>
+    <div class="mod-card rv d1"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=70" alt="Yoga" class="mod-img"><div class="mod-ov"></div><div class="mod-body"><span class="mod-icon">🧘</span><h3 class="mod-name">YOGA</h3><p class="mod-desc">Equilíbrio entre corpo e mente, flexibilidade e bem-estar.</p></div></div>
+    <div class="mod-card rv d2"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70" alt="Pilates" class="mod-img"><div class="mod-ov"></div><div class="mod-body"><span class="mod-icon">🤸</span><h3 class="mod-name">PILATES</h3><p class="mod-desc">Fortalecimento do core, postura e reabilitação especializada.</p></div></div>
+  </div>
+</section>
+
+<!-- ===== PROFESSORES ===== -->
+<section id="professores">
+  <span class="s-label">Nossa Equipe</span>
+  <h2 class="s-title">NOSSOS PROFESSORES</h2>
+  <p class="s-sub">Profissionais apaixonados e certificados para transformar seu treino.</p>
+  <div class="prof-grid">
+    <div class="prof-card rv">
+      <div class="prof-wrap"><img src="https://images.unsplash.com/photo-1567013127542-490d757e6349?w=400&q=80" alt="Carlos Mendes" class="prof-img"></div>
+      <div class="prof-body"><div class="prof-name">CARLOS MENDES</div><div class="prof-role">Musculação & Força</div><div class="prof-cred">CREF 12345-G | 10 anos de exp.</div><div class="soc"><span class="sb">📷</span><span class="sb">in</span></div></div>
+    </div>
+    <div class="prof-card rv d1">
+      <div class="prof-wrap"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&q=80" alt="Fernanda Lima" class="prof-img"></div>
+      <div class="prof-body"><div class="prof-name">FERNANDA LIMA</div><div class="prof-role">Yoga & Pilates</div><div class="prof-cred">CREF 54321-G | 8 anos de exp.</div><div class="soc"><span class="sb">📷</span><span class="sb">in</span></div></div>
+    </div>
+    <div class="prof-card rv d2">
+      <div class="prof-wrap"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" alt="Ricardo Santos" class="prof-img"></div>
+      <div class="prof-body"><div class="prof-name">RICARDO SANTOS</div><div class="prof-role">CrossFit & Funcional</div><div class="prof-cred">CREF 67890-G | 12 anos de exp.</div><div class="soc"><span class="sb">📷</span><span class="sb">in</span></div></div>
+    </div>
+    <div class="prof-card rv d3">
+      <div class="prof-wrap"><img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=400&q=80" alt="Ana Paula" class="prof-img"></div>
+      <div class="prof-body"><div class="prof-name">ANA PAULA</div><div class="prof-role">Spinning & Cardio</div><div class="prof-cred">CREF 11111-G | 6 anos de exp.</div><div class="soc"><span class="sb">📷</span><span class="sb">in</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section id="depoimentos">
+  <span class="s-label tc" style="display:block">Depoimentos</span>
+  <h2 class="s-title tc">O QUE DIZEM NOSSOS ALUNOS</h2>
+  <p class="s-sub tc">Histórias reais de transformação e superação.</p>
+  <div class="test-wrap">
+    <div class="test-track" id="test-track"></div>
+    <div class="sl-ctrl">
+      <button class="sl-btn" id="sl-prev">‹</button>
+      <div class="sl-dots" id="sl-dots"></div>
+      <button class="sl-btn" id="sl-next">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AGENDAMENTO ===== -->
+<section id="agendamento">
+  <span class="s-label">Agendamento</span>
+  <h2 class="s-title">AGENDE SEU TREINO</h2>
+  <div class="book-wrap">
+
+    <!-- Info panel -->
+    <div class="book-info">
+      <h3>TREINO EXPERIMENTAL GRATUITO</h3>
+      <p>Venha conhecer a Power Fitness sem compromisso. Agende seu treino experimental e descubra por que somos a academia número 1 de Fortaleza.</p>
+      <div class="book-perks">
+        <div class="bperk"><span class="pi">⚡</span>Avaliação física completa e gratuita</div>
+        <div class="bperk"><span class="pi">🏋️</span>Treino guiado por professor especialista</div>
+        <div class="bperk"><span class="pi">📋</span>Plano de treino personalizado para você</div>
+        <div class="bperk"><span class="pi">🎁</span>Kit bônus para novos alunos</div>
+        <div class="bperk"><span class="pi">🔒</span>Horários bloqueados em tempo real</div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="book-form">
+      <div class="steps-row">
+        <div class="stab on" id="tab1">1. Modalidade</div>
+        <div class="stab" id="tab2">2. Data</div>
+        <div class="stab" id="tab3">3. Horário</div>
+        <div class="stab" id="tab4">4. Seus Dados</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="spanel on" id="step1">
+        <div class="s-head">ESCOLHA A MODALIDADE</div>
+        <p class="s-sub2">Selecione qual modalidade você quer experimentar</p>
+        <div class="msel-grid">
+          <button class="msel-btn" data-m="Musculação" onclick="selModal(this)"><span class="mi">🏋️</span><span class="mn">Musculação</span></button>
+          <button class="msel-btn" data-m="Cardio" onclick="selModal(this)"><span class="mi">🏃</span><span class="mn">Cardio</span></button>
+          <button class="msel-btn" data-m="CrossFit" onclick="selModal(this)"><span class="mi">💪</span><span class="mn">CrossFit</span></button>
+          <button class="msel-btn" data-m="Spinning" onclick="selModal(this)"><span class="mi">🚴</span><span class="mn">Spinning</span></button>
+          <button class="msel-btn" data-m="Yoga" onclick="selModal(this)"><span class="mi">🧘</span><span class="mn">Yoga</span></button>
+          <button class="msel-btn" data-m="Pilates" onclick="selModal(this)"><span class="mi">🤸</span><span class="mn">Pilates</span></button>
+        </div>
+        <div class="snav">
+          <button class="btn-next" id="nx1" disabled onclick="goStep(2)">PRÓXIMO →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="spanel" id="step2">
+        <div class="s-head">ESCOLHA A DATA</div>
+        <p class="s-sub2">Domingos não disponíveis. Datas passadas bloqueadas.</p>
+        <div class="cal-wrap" id="calendar"></div>
+        <div class="snav">
+          <button class="btn-back" onclick="goStep(1)">← VOLTAR</button>
+          <button class="btn-next" id="nx2" disabled onclick="goStep(3)">PRÓXIMO →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="spanel" id="step3">
+        <div class="s-head">ESCOLHA O HORÁRIO</div>
+        <p class="s-sub2">Horários em vermelho com 🔒 já foram reservados</p>
+        <div class="time-grid" id="time-grid"></div>
+        <div class="time-leg">
+          <div class="leg"><div class="ld free"></div>Disponível</div>
+          <div class="leg"><div class="ld took"></div>Reservado</div>
+        </div>
+        <div class="snav">
+          <button class="btn-back" onclick="goStep(2)">← VOLTAR</button>
+          <button class="btn-next" id="nx3" disabled onclick="goStep(4)">PRÓXIMO →</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="spanel" id="step4">
+        <div class="s-head">SEUS DADOS</div>
+        <p class="s-sub2">Preencha para confirmar o agendamento</p>
+        <div class="bsum" id="bsummary"></div>
+        <div class="fg"><label class="fl">Nome Completo *</label><input type="text" class="fi" id="fn" placeholder="Seu nome completo" oninput="valForm()"></div>
+        <div class="fr">
+          <div class="fg"><label class="fl">WhatsApp *</label><input type="tel" class="fi" id="fp" placeholder="(85) 9 9999-9999" oninput="valForm()"></div>
+          <div class="fg"><label class="fl">E-mail</label><input type="email" class="fi" id="fe" placeholder="seu@email.com"></div>
+        </div>
+        <div class="fg">
+          <label class="fl">Objetivo Principal</label>
+          <select class="fi" id="fg2">
+            <option value="">Selecione seu objetivo</option>
+            <option>Emagrecimento</option>
+            <option>Ganho de massa muscular</option>
+            <option>Condicionamento físico</option>
+            <option>Saúde e bem-estar</option>
+            <option>Reabilitação</option>
+            <option>Performance esportiva</option>
+          </select>
+        </div>
+        <div class="snav">
+          <button class="btn-back" onclick="goStep(3)">← VOLTAR</button>
+          <button class="btn-next" id="nx4" disabled onclick="confirmBook()">CONFIRMAR AGENDAMENTO ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section id="contato">
+  <span class="s-label">Contato</span>
+  <h2 class="s-title">FALE CONOSCO</h2>
+  <div class="cont-grid">
+    <div>
+      <p class="s-sub" style="margin-bottom:32px">Estamos prontos para te atender e tirar todas as suas dúvidas. Entre em contato ou venha nos visitar!</p>
+      <div class="c-item"><div class="ci">📍</div><div class="cinfo"><strong>Endereço</strong><span>Av. Beira Mar, 1000 — Meireles, Fortaleza - CE</span></div></div>
+      <div class="c-item"><div class="ci">📞</div><div class="cinfo"><strong>WhatsApp</strong><span>(85) 9 9999-9999</span></div></div>
+      <div class="c-item"><div class="ci">✉️</div><div class="cinfo"><strong>E-mail</strong><span>contato@powerfitness.com.br</span></div></div>
+      <div class="c-item"><div class="ci">🕐</div><div class="cinfo"><strong>Horário</strong><span>Seg–Sex: 05h–23h | Sáb: 07h–20h | Dom: 08h–18h</span></div></div>
+    </div>
+    <div class="cont-form">
+      <h3>ENVIE UMA MENSAGEM</h3>
+      <div class="fr">
+        <div class="fg"><label class="fl">Nome</label><input type="text" class="fi" placeholder="Seu nome"></div>
+        <div class="fg"><label class="fl">Telefone</label><input type="tel" class="fi" placeholder="(85) 9 9999-9999"></div>
+      </div>
+      <div class="fg"><label class="fl">E-mail</label><input type="email" class="fi" placeholder="seu@email.com"></div>
+      <div class="fg"><label class="fl">Assunto</label>
+        <select class="fi"><option>Informações sobre planos</option><option>Agendamento de visita</option><option>Trabalhe conosco</option><option>Outros</option></select>
+      </div>
+      <div class="fg"><label class="fl">Mensagem</label><textarea class="fi" rows="4" placeholder="Escreva sua mensagem..."></textarea></div>
+      <button class="btn-send" onclick="sendMsg()">ENVIAR MENSAGEM</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="logo">⚡ POWER<em style="color:var(--t3)">FITNESS</em></div>
+      <p class="foot-desc">A academia que transforma vidas em Fortaleza há mais de 15 anos. Venha fazer parte desta família.</p>
+      <div class="foot-soc"><span class="sb">📷</span><span class="sb">📘</span><span class="sb">▶️</span></div>
+    </div>
+    <div>
+      <div class="foot-head">Navegação</div>
+      <div class="foot-links">
+        <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a><a href="#modalidades">Modalidades</a><a href="#professores">Professores</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-head">Modalidades</div>
+      <div class="foot-links">
+        <a href="#modalidades">Musculação</a><a href="#modalidades">Cardio</a><a href="#modalidades">CrossFit</a><a href="#modalidades">Spinning</a><a href="#modalidades">Yoga</a><a href="#modalidades">Pilates</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-head">Contato</div>
+      <div class="foot-links">
+        <a href="#contato">📍 Meireles, Fortaleza</a>
+        <a href="#contato">📞 (85) 9 9999-9999</a>
+        <a href="#contato">✉️ contato@powerfitness...</a>
+        <a href="#agendamento">🎯 Treino Grátis</a>
+        <a href="painel.html" style="color:var(--t3);font-size:.75rem;margin-top:8px">🔐 Área da Equipe</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Power Fitness. Todos os direitos reservados.</span>
+    <span>Desenvolvido com 💛 em Fortaleza</span>
+  </div>
+</footer>
+
+<!-- Success Modal -->
+<div class="mo" id="suc-modal" onclick="closeModal(event)">
+  <div class="mo-box">
+    <span class="mo-icon">🎉</span>
+    <div class="mo-title">AGENDAMENTO CONFIRMADO!</div>
+    <p class="mo-sub">Seu treino experimental foi agendado com sucesso. Te esperamos na Power Fitness!</p>
+    <div class="mo-det" id="mo-det"></div>
+    <p class="mo-note">Você receberá confirmação via WhatsApp em breve.<br>Qualquer dúvida: <strong>(85) 9 9999-9999</strong></p>
+    <button class="btn-mc" onclick="closeModal()">PERFEITO! 💪</button>
+  </div>
+</div>
+
+<script>
+/* ======================================================
+   POWER FITNESS — FULL SCRIPT
+   ====================================================== */
+
+// ─── LOADER ───────────────────────────────────────────
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1900)
+})
+
+// ─── SCROLL PROGRESS ──────────────────────────────────
+const prog = document.getElementById('progress')
+window.addEventListener('scroll',()=>{
+  const pct = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100
+  prog.style.width = Math.min(pct,100)+'%'
+  updateNavActive()
+  document.getElementById('header').classList.toggle('scrolled',window.scrollY>50)
+},{ passive:true })
+
+// ─── HAMBURGER ────────────────────────────────────────
+const ham = document.getElementById('hamburger')
+const mob = document.getElementById('mob-nav')
+ham.addEventListener('click',()=>mob.classList.toggle('open'))
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mob.classList.remove('open')))
+document.addEventListener('click',e=>{
+  if(!ham.contains(e.target)&&!mob.contains(e.target)) mob.classList.remove('open')
+})
+
+// ─── ACTIVE NAV ──────────────────────────────────────
+function updateNavActive(){
+  const secs = document.querySelectorAll('section[id]')
+  const links = document.querySelectorAll('.nav-links a')
+  let cur=''
+  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-130) cur=s.id })
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))
+}
+
+// ─── PARTICLES ───────────────────────────────────────
+(function(){
+  const c = document.getElementById('particles')
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div')
+    const sz=Math.random()*3+1
+    p.style.cssText=`position:absolute;border-radius:50%;background:#f5c400;
+      left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:0;
+      animation:pf ${Math.random()*12+8}s ${Math.random()*8}s linear infinite`
+    c.appendChild(p)
+  }
+  const style=document.createElement('style')
+  style.textContent=`@keyframes pf{0%{transform:translateY(100vh);opacity:0}10%{opacity:.8}90%{opacity:.3}100%{transform:translateY(-40px) translateX(${Math.random()>0.5?'':'-'}60px);opacity:0}}`
+  document.head.appendChild(style)
+})()
+
+// ─── COUNTER ANIMATION ───────────────────────────────
+const counterObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return
+    const el = e.target
+    const target = parseInt(el.dataset.target)
+    const suf = el.dataset.suf||''
+    let n=0; const step=target/70
+    const t=setInterval(()=>{
+      n=Math.min(n+step,target)
+      el.textContent=Math.floor(n).toLocaleString('pt-BR')+suf
+      if(n>=target) clearInterval(t)
+    },20)
+    counterObs.unobserve(el)
+  })
+},{threshold:.5})
+document.querySelectorAll('[data-target]').forEach(el=>counterObs.observe(el))
+
+// ─── REVEAL ANIMATION ────────────────────────────────
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis') })
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'})
+document.querySelectorAll('.rv').forEach(el=>revObs.observe(el))
+
+// ─── TESTIMONIALS SLIDER ─────────────────────────────
+const tData=[
+  {t:"A Power Fitness mudou minha vida! Em 6 meses perdi 18kg e me sinto uma pessoa completamente nova. Os professores são incríveis e o ambiente é motivador.",n:"Mariana Costa",s:"Aluna há 2 anos",i:"MC"},
+  {t:"Melhor academia de Fortaleza sem dúvida. Estrutura top, equipamentos novos e professores que acompanham de perto. Vale cada centavo!",n:"João Almeida",s:"Aluno há 3 anos",i:"JA"},
+  {t:"Comecei sem experiência e em 1 ano já compito em campeonatos de CrossFit. Gratidão enorme à equipe Power Fitness!",n:"Ana Rodrigues",s:"Aluna há 1 ano",i:"AR"},
+  {t:"As aulas de Yoga aqui são transformadoras. A professora Fernanda é excepcional. Recomendo de olhos fechados!",n:"Carla Mendes",s:"Aluna há 8 meses",i:"CM"},
+  {t:"Tentei várias academias antes e nunca encontrei estrutura e atendimento como o da Power Fitness. É de outro nível!",n:"Rafael Silva",s:"Aluno há 18 meses",i:"RS"},
+  {t:"O plano Black vale muito a pena. Nutricionista + Personal + academia de alto nível. Minha transformação foi completa!",n:"Bianca Freitas",s:"Aluna há 6 meses",i:"BF"},
+]
+
+let curSlide=0
+const track = document.getElementById('test-track')
+const dotsEl = document.getElementById('sl-dots')
+
+function getSPV(){ return window.innerWidth<=900?1:3 }
+
+function renderTests(){
+  track.innerHTML=tData.map(t=>`
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-text">"${t.t}"</p>
+      <div class="test-auth">
+        <div class="auth-av">${t.i}</div>
+        <div><div class="auth-name">${t.n}</div><div class="auth-since">${t.s}</div></div>
+      </div>
+    </div>`).join('')
+  renderDots()
+}
+
+function renderDots(){
+  const spv=getSPV(), max=tData.length-spv
+  dotsEl.innerHTML=''
+  for(let i=0;i<=max;i++){
+    const d=document.createElement('div')
+    d.className='sl-dot'+(i===curSlide?' on':'')
+    d.onclick=()=>slideGo(i)
+    dotsEl.appendChild(d)
+  }
+}
+
+function slideGo(idx){
+  const spv=getSPV(), max=tData.length-spv
+  curSlide=Math.max(0,Math.min(idx,max))
+  const card=track.querySelector('.test-card')
+  if(!card) return
+  const w=card.offsetWidth+22
+  track.style.transform=`translateX(-${curSlide*w}px)`
+  document.querySelectorAll('.sl-dot').forEach((d,i)=>d.classList.toggle('on',i===curSlide))
+}
+
+document.getElementById('sl-prev').onclick=()=>slideGo(curSlide-1)
+document.getElementById('sl-next').onclick=()=>slideGo(curSlide+1)
+let ap=setInterval(()=>slideGo(curSlide+1>tData.length-getSPV()?0:curSlide+1),5000)
+track.addEventListener('mouseenter',()=>clearInterval(ap))
+track.addEventListener('mouseleave',()=>{
+  clearInterval(ap)
+  ap=setInterval(()=>slideGo(curSlide+1>tData.length-getSPV()?0:curSlide+1),5000)
+})
+window.addEventListener('resize',()=>{ renderTests(); slideGo(0) })
+renderTests()
+
+/* ======================================================
+   BOOKING SYSTEM — Firebase Realtime Database
+   Nó: /bookings
+   Chave: "DATE|TIME|MODAL" (com | substituído por _ para Firebase)
+   ====================================================== */
+const SLOTS=['06:00','07:00','08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00']
+const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
+
+let bk={ modal:'', date:'', time:'' }
+let cMonth=new Date().getMonth()
+let cYear=new Date().getFullYear()
+let curStep=1
+let _fbBooks={} // cache local dos agendamentos
+
+function fbKey(key){ return key.replace(/[|]/g,'__').replace(/[.#$/\[\]]/g,'_') }
+function origKey(fbk){ return fbk.replace(/__/g,'|') }
+
+// Ouve mudanças em tempo real do Firebase
+function initFirebaseListener(){
+  if(!window._firebaseReady){ window.addEventListener('firebaseReady',initFirebaseListener,{once:true}); return }
+  const db=window._fbDb, r=window._fbRef, onV=window._fbOnValue
+  onV(r(db,'bookings'), snap=>{
+    _fbBooks = snap.val() || {}
+    // Re-renderiza os horários se estiver no step 3
+    if(curStep===3) renderTimes()
+  })
+}
+initFirebaseListener()
+
+async function saveBook(key,data){
+  if(!window._firebaseReady){ showToast('Aguarde, conectando...','err'); return }
+  const db=window._fbDb, r=window._fbRef, setF=window._fbSet
+  try{
+    const fk=fbKey(key)
+    await setF(r(db,'bookings/'+fk), data)
+    _fbBooks[fk]=data
+  } catch(e){
+    console.error('Firebase saveBook error:',e)
+    showToast('Erro ao salvar. Tente novamente.','err')
+    throw e
+  }
+}
+
+function isBooked(date,time,modal){
+  const key=fbKey(date+'|'+time+'|'+modal)
+  return !!(_fbBooks && _fbBooks[key])
+}
+
+// ─── STEP NAVIGATION ─────────────────────────────────
+function goStep(n){
+  // Validate going forward
+  if(n>curStep){
+    if(curStep===1&&!bk.modal){ showToast('Selecione uma modalidade','err'); return }
+    if(curStep===2&&!bk.date){ showToast('Selecione uma data','err'); return }
+    if(curStep===3&&!bk.time){ showToast('Selecione um horário','err'); return }
+  }
+  for(let i=1;i<=4;i++){
+    document.getElementById('step'+i).classList.toggle('on',i===n)
+    const tab=document.getElementById('tab'+i)
+    tab.classList.toggle('on',i===n)
+    tab.classList.toggle('done',i<n)
+    if(i>=n) tab.classList.remove('done')
+  }
+  curStep=n
+  if(n===2) renderCal()
+  if(n===3) renderTimes()
+  if(n===4) renderSummary()
+  // Scroll to booking section on step change
+  document.getElementById('agendamento').scrollIntoView({behavior:'smooth',block:'start'})
+}
+
+function selModal(btn){
+  document.querySelectorAll('.msel-btn').forEach(b=>b.classList.remove('sel'))
+  btn.classList.add('sel')
+  bk.modal=btn.dataset.m
+  bk.date=''; bk.time=''
+  document.getElementById('nx1').disabled=false
+}
+
+// ─── CALENDAR ────────────────────────────────────────
+function renderCal(){
+  const todayRaw=new Date(); todayRaw.setHours(0,0,0,0)
+  const first=new Date(cYear,cMonth,1).getDay()
+  const days=new Date(cYear,cMonth+1,0).getDate()
+  const todayStr=`${todayRaw.getFullYear()}-${String(todayRaw.getMonth()+1).padStart(2,'0')}-${String(todayRaw.getDate()).padStart(2,'0')}`
+
+  let html=`
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="chMon(-1)">‹</button>
+      <span class="cal-month">${MN[cMonth]} ${cYear}</span>
+      <button class="cal-nav-btn" onclick="chMon(1)">›</button>
+    </div>
+    <div class="cal-grid">
+      ${WD.map(d=>`<div class="cal-hd">${d}</div>`).join('')}
+      ${Array(first).fill('<div class="cal-d empty"></div>').join('')}`
+
+  for(let d=1;d<=days;d++){
+    const ds=`${cYear}-${String(cMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`
+    const date=new Date(cYear,cMonth,d)
+    const past=date<todayRaw
+    const sun=date.getDay()===0
+    const sel=ds===bk.date
+    const isToday=ds===todayStr
+    html+=`<button class="cal-d${sel?' sel':''}${isToday&&!sel?' today-mark':''}" 
+      ${past||sun?'disabled':''} onclick="selDate('${ds}',this)">${d}</button>`
+  }
+  html+='</div>'
+  document.getElementById('calendar').innerHTML=html
+}
+
+function chMon(dir){
+  cMonth+=dir
+  if(cMonth>11){cMonth=0;cYear++}
+  if(cMonth<0){cMonth=11;cYear--}
+  const now=new Date()
+  if(cYear<now.getFullYear()||(cYear===now.getFullYear()&&cMonth<now.getMonth())){
+    cMonth=now.getMonth(); cYear=now.getFullYear()
+  }
+  renderCal()
+}
+
+function selDate(ds,btn){
+  document.querySelectorAll('.cal-d').forEach(b=>b.classList.remove('sel'))
+  btn.classList.add('sel')
+  bk.date=ds; bk.time=''
+  document.getElementById('nx2').disabled=false
+}
+
+// ─── TIME GRID ───────────────────────────────────────
+function renderTimes(){
+  const grid=document.getElementById('time-grid')
+  grid.innerHTML=SLOTS.map(t=>{
+    const booked=isBooked(bk.date,t,bk.modal)
+    const sel=t===bk.time
+    if(booked){
+      return `<button class="tbtn blocked" disabled title="Horário reservado">🔒 ${t}</button>`
+    }
+    return `<button class="tbtn${sel?' sel':''}" onclick="selTime('${t}',this)">${t}</button>`
+  }).join('')
+}
+
+function selTime(t,btn){
+  // Final race-condition check
+  if(isBooked(bk.date,t,bk.modal)){
+    showToast('🔒 Esse horário acabou de ser reservado! Escolha outro.','err')
+    renderTimes(); return
+  }
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('sel'))
+  btn.classList.add('sel')
+  bk.time=t
+  document.getElementById('nx3').disabled=false
+}
+
+// ─── SUMMARY ─────────────────────────────────────────
+function renderSummary(){
+  const dateObj=new Date(bk.date+'T12:00:00')
+  const df=dateObj.toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})
+  document.getElementById('bsummary').innerHTML=`
+    <div class="sr"><span>Modalidade</span><strong>${bk.modal}</strong></div>
+    <div class="sr"><span>Data</span><strong>${df}</strong></div>
+    <div class="sr" style="border-bottom:none"><span>Horário</span><strong>${bk.time}</strong></div>`
+  valForm()
+}
+
+function valForm(){
+  const name=(document.getElementById('fn')||{}).value||''
+  const phone=(document.getElementById('fp')||{}).value||''
+  const btn=document.getElementById('nx4')
+  if(btn) btn.disabled=!name.trim()||phone.trim().length<9
+}
+
+// ─── CONFIRM BOOKING ────────────────────────────────
+async function confirmBook(){
+  const name=document.getElementById('fn').value.trim()
+  const phone=document.getElementById('fp').value.trim()
+  const email=document.getElementById('fe').value.trim()
+  const goal=document.getElementById('fg2').value
+
+  if(!name||phone.length<9){ showToast('Preencha nome e WhatsApp','err'); return }
+
+  // Critical: final conflict check
+  if(isBooked(bk.date,bk.time,bk.modal)){
+    showToast('🔒 Horário reservado por outra pessoa! Escolha outro.','err')
+    goStep(3); return
+  }
+
+  // Disable button to prevent double-click
+  const btn=document.getElementById('nx4')
+  if(btn){ btn.disabled=true; btn.textContent='Salvando...' }
+
+  try {
+    const key=bk.date+'|'+bk.time+'|'+bk.modal
+    await saveBook(key,{name,phone,email,goal,ts:Date.now()})
+
+    const dateObj=new Date(bk.date+'T12:00:00')
+    const df=dateObj.toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})
+    document.getElementById('mo-det').innerHTML=`
+      <p><strong>Nome:</strong> ${name}</p>
+      <p><strong>Modalidade:</strong> ${bk.modal}</p>
+      <p><strong>Data:</strong> ${df}</p>
+      <p><strong>Horário:</strong> ${bk.time}</p>
+      <p><strong>WhatsApp:</strong> ${phone}</p>`
+    document.getElementById('suc-modal').classList.add('open')
+  } catch(e) {
+    if(btn){ btn.disabled=false; btn.textContent='CONFIRMAR AGENDAMENTO' }
+  }
+}
+
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('suc-modal')&&!e.target.classList.contains('btn-mc')&&e.type==='click') return
+  document.getElementById('suc-modal').classList.remove('open')
+  // Reset
+  bk={modal:'',date:'',time:''}
+  cMonth=new Date().getMonth(); cYear=new Date().getFullYear()
+  document.querySelectorAll('.msel-btn').forEach(b=>b.classList.remove('sel'))
+  ;['fn','fp','fe'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''})
+  const fg=document.getElementById('fg2'); if(fg) fg.value=''
+  ;['nx1','nx2','nx3','nx4'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=true})
+  // Go back to step 1
+  for(let i=1;i<=4;i++){
+    document.getElementById('step'+i).classList.toggle('on',i===1)
+    const t=document.getElementById('tab'+i)
+    t.classList.toggle('on',i===1)
+    t.classList.remove('done')
+  }
+  curStep=1
+}
+
+// Close modal on Escape
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.getElementById('suc-modal').classList.remove('open') })
+// Close modal when clicking backdrop
+document.getElementById('suc-modal').addEventListener('click',function(e){
+  if(e.target===this) document.getElementById('suc-modal').classList.remove('open')
+})
+
+// ─── HELPERS ─────────────────────────────────────────
+function scrollToBooking(){
+  document.getElementById('agendamento').scrollIntoView({behavior:'smooth'})
+}
+function sendMsg(){
+  showToast('✅ Mensagem enviada! Retornaremos em breve.','ok')
+}
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast')
+  t.textContent=msg; t.className='toast '+type+' show'
+  setTimeout(()=>t.classList.remove('show'),4200)
+}
+
+/* ── Bug fix: smooth scroll for ALL anchor links ────── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const id=this.getAttribute('href').slice(1)
+    const el=document.getElementById(id)
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}) }
+  })
+})
+</script>
+</body>
+</html>
